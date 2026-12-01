@@ -12,25 +12,15 @@ npm run dev
 
 ## Publicar
 
-**Push na `main` não publica.** Subir para o GitHub não muda o ar: o deploy é
-manual, e sem estes dois comandos o site fica na versão anterior por tempo
-indeterminado.
-
-```bash
-npm run build
-npx wrangler deploy
-```
+**Push na `main` publica.** A Cloudflare publica o site sozinha, sem
+`wrangler deploy` na mão. Por isso, rode `npm run build` e confira a mudança
+antes de subir, e depois do push confira o site no ar.
 
 O site vive em `narakaito.com` (e `www`), servido pelo Worker
-`site-narakaito` — o nome no `wrangler.jsonc` tem que bater com ele, senão o
-deploy cria um Worker novo e vazio e o ar continua na versão anterior.
+`site-narakaito` — o nome no `wrangler.jsonc` tem que bater com ele.
 
-Isto já custou uma confusão: o README chegou a afirmar que a Cloudflare
-publicava sozinha a cada push. Não publica — não há workflow em `.github/` e
-não há projeto ligado ao repositório. Três commits ficaram na `main` sem
-chegar ao ar até alguém rodar o `wrangler deploy`. Se um dia o repositório
-for ligado à Cloudflare em **Workers & Pages**, é aqui que essa mudança
-precisa ser escrita.
+Não há workflow em `.github/`: a publicação não aparece nos arquivos do
+repositório, então a falta deles não quer dizer que o deploy é manual.
 
 O build gera um HTML por peça em `dist/peca/<slug>/` com as meta tags dela já
 dentro do arquivo, e crawler de link (WhatsApp, Instagram, Google) precisa de
