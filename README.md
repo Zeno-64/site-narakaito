@@ -143,5 +143,3 @@ porque o lockup empilhado fica ilegível na altura da barra.
 - [ ] **Imagens de terceiros** — quase todo o catálogo usa a arte de
       divulgação dos escultores (marca d'água do Patreon visível). Substituir
       por fotos das peças pintadas aqui, ou acertar o uso com eles.
-- [ ] **Repositório remoto** — ainda não existe. Os outros projetos ficam em
-      `github.com/Zeno-64`.
