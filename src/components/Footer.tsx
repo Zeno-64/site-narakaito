@@ -84,19 +84,17 @@ export default function Footer() {
           </p>
 
           {/* Assinatura de quem fez o site: linha própria, separada do rodapé da loja por um traço curto.
-              Só o nome é sublinhado, para ficar claro que é link. */}
+              O texto inteiro é sublinhado, para ficar claro que é link. */}
           <div className="mt-4 flex flex-col items-center">
             <span aria-hidden="true" className="block w-8 border-t border-ink-800" />
             <a
-              href="https://zeno.dev.br/?ref=narakaito"
+              href="https://www.zeno.net.br/?ref=narakaito"
               target="_blank"
               rel="noopener"
-              aria-label="Site por Zeno"
-              className="eyebrow mt-2 inline-flex min-h-12 items-center gap-1 px-2 text-[0.625rem] text-bone-600 transition-colors hover:text-ember-200"
+              className="eyebrow mt-2 inline-flex min-h-12 items-center px-2 text-sm text-bone-500 transition-colors hover:text-ember-200"
             >
-              Site por
-              <span className="text-bone-100 underline decoration-ember-200 underline-offset-4">
-                Zeno
+              <span className="underline decoration-ember-200 underline-offset-4">
+                Site por <span className="text-bone-100">Zeno</span>
               </span>
             </a>
           </div>
