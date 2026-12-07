@@ -63,6 +63,14 @@ export const palavrasRelacionadas: Record<string, string[]> = {
   'Genshin Impact': ['genshin', 'columbina', 'raiden', 'zhongli', 'venti', 'hu tao', 'furina', 'nahida', 'fatui', 'teyvat', 'mihoyo', 'hoyoverse'],
   'Dragon Age: Origins': ['dragon age', 'morrigan', 'alistair', 'leliana', 'bioware'],
   'Devil May Cry': ['dmc', 'dante', 'vergil', 'nero', 'trish', 'lady', 'capcom'],
+  'Marvel Rivals': [
+    'malice', 'mulher invisivel', 'invisible woman', 'sue storm', 'susan storm', 'quarteto fantastico',
+    'fantastic four', 'senhor fantastico', 'mister fantastic', 'tocha humana', 'coisa', 'marvel',
+    'homem de ferro', 'iron man', 'capitao america', 'thor', 'hulk', 'loki', 'hela', 'venom', 'magneto',
+    'wolverine', 'tempestade', 'storm', 'psylocke', 'magik', 'luna snow', 'doutor estranho', 'doctor strange',
+    'groot', 'rocket', 'star-lord', 'senhor das estrelas', 'pantera negra', 'black panther', 'viuva negra',
+    'black widow', 'feiticeira escarlate', 'scarlet witch', 'jeff', 'netease',
+  ],
   'The Blood of Dawnwalker': ['dawnwalker', 'coen', 'vampiro'],
 
   'Marvel · Aranhaverso': ['homem-aranha', 'homem aranha', 'spider-man', 'spiderman', 'miles morales', 'spider-gwen', 'gwen', 'peter parker', 'aranhaverso', 'spider-verse', 'marvel'],
@@ -73,5 +81,4 @@ export const palavrasRelacionadas: Record<string, string[]> = {
   'Unbreadable · Webcomic': ['webcomic', 'unbreadable'],
 
   'Folclore japonês': ['jorogumo', 'yokai', 'youkai', 'aranha', 'japao', 'mitologia'],
-  'Original · Bulkamancer Sculpts': ['original', 'bulkamancer'],
 }

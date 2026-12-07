@@ -63,7 +63,7 @@ export const midias: Categoria[] = [
     id: 'game',
     rotulo: 'Games',
     caminho: 'games',
-    blurb: 'Zelda, Final Fantasy, Bloodborne, Resident Evil e mais.',
+    blurb: 'Zelda, Final Fantasy, Marvel Rivals, Resident Evil e mais.',
     capa: 'link-adulto',
   },
   {
@@ -77,7 +77,7 @@ export const midias: Categoria[] = [
     id: 'original',
     rotulo: 'Originais',
     caminho: 'originais',
-    blurb: 'Criações dos estúdios e figuras do folclore.',
+    blurb: 'Figuras do folclore e criações próprias dos estúdios.',
     capa: 'jorogumo',
   },
 ]
@@ -95,6 +95,11 @@ export type Peca = {
   nome: string
   serie: string
   midia: Midia
+  /**
+   * Outros nomes do próprio personagem, para a busca achar a peça direto
+   * (sem o aviso de "mesma obra"). Ex.: Malice é a Sue Storm.
+   */
+  apelidos?: string[]
   perfil: Perfil
   fotos: Foto[]
   escultor?: string
@@ -608,9 +613,10 @@ export const pecas: Peca[] = [
   },
   {
     slug: 'malice',
-    nome: 'Malice',
-    serie: 'Original · Bulkamancer Sculpts',
-    midia: 'original',
+    nome: 'Malice · Mulher Invisível',
+    serie: 'Marvel Rivals',
+    midia: 'game',
+    apelidos: ['Sue Storm', 'Susan Storm', 'Invisible Woman'],
     perfil: { genero: 'feminino', tom: ['terror', 'fantasia'] },
     escultor: 'KAI',
     estudio: 'Bulkamancer Sculpts',

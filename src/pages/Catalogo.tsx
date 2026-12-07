@@ -29,7 +29,11 @@ const bate = (texto: string, termo: string) => texto.includes(` ${termo}`)
 const indice = new Map(
   pecas.map((p) => [
     p.slug,
-    palavras([p.nome, p.nome.replace(/[^\p{L}\p{N}]/gu, ''), p.serie, p.escultor, p.estudio].filter(Boolean).join(' ')),
+    palavras(
+      [p.nome, p.nome.replace(/[^\p{L}\p{N}]/gu, ''), ...(p.apelidos ?? []), p.serie, p.escultor, p.estudio]
+        .filter(Boolean)
+        .join(' '),
+    ),
   ]),
 )
 
