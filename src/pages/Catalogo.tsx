@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { acharCategoria, midias, pecas, whatsappUrl } from '../data/site'
+import { palavrasRelacionadas } from '../data/relacionadas'
 import ProductCard from '../components/ProductCard'
 import Reveal from '../components/Reveal'
 import { definirMeta } from '../lib/meta'
@@ -10,9 +11,31 @@ function normalizar(texto: string) {
   return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 }
 
-/** O que a busca olha em cada peça: nome, série e quem esculpiu. */
+/** Só letras e números, separados por um espaço, com espaço nas pontas. */
+function palavras(texto: string) {
+  return ` ${normalizar(texto).replace(/[^a-z0-9]+/g, ' ').trim()} `
+}
+
+/**
+ * Cada termo digitado tem que ser o começo de uma palavra: "zor" acha Zoro,
+ * mas "eren" não acha Frieren (e cai no Attack on Titan pelas relacionadas).
+ */
+const bate = (texto: string, termo: string) => texto.includes(` ${termo}`)
+
+/**
+ * O que a busca olha em cada peça: nome, série e quem esculpiu. O nome entra
+ * também colado, sem pontuação, para "dva" achar "D.Va".
+ */
 const indice = new Map(
-  pecas.map((p) => [p.slug, normalizar([p.nome, p.serie, p.escultor, p.estudio].filter(Boolean).join(' '))]),
+  pecas.map((p) => [
+    p.slug,
+    palavras([p.nome, p.nome.replace(/[^\p{L}\p{N}]/gu, ''), p.serie, p.escultor, p.estudio].filter(Boolean).join(' ')),
+  ]),
+)
+
+/** Segunda chance: personagens e nomes ligados à série da peça. */
+const indiceRelacionado = new Map(
+  pecas.map((p) => [p.slug, palavras([p.serie, ...(palavrasRelacionadas[p.serie] ?? [])].join(' '))]),
 )
 
 /**
@@ -55,10 +78,20 @@ export default function Catalogo() {
   // /catalogo/qualquer-coisa que não existe volta para o catálogo inteiro
   if (caminho && !categoria) return <Navigate to="/catalogo" replace />
 
-  const termos = normalizar(busca).split(/\s+/).filter(Boolean)
-  const visiveis = pecas.filter(
-    (p) => (!categoria || p.midia === categoria.id) && termos.every((t) => indice.get(p.slug)!.includes(t)),
-  )
+  // Primeiro procura no nome, série e escultor. Só se nada bater é que entram
+  // as palavras relacionadas: buscar "zoro" mostra os Zoros, não o One Piece
+  // inteiro; buscar "sasuke", que não tem peça, mostra o Madara, que é de Naruto.
+  const termos = palavras(busca).split(' ').filter(Boolean)
+  const daCategoria = pecas.filter((p) => !categoria || p.midia === categoria.id)
+  const diretas = daCategoria.filter((p) => termos.every((t) => bate(indice.get(p.slug)!, t)))
+  const relacionadas =
+    diretas.length === 0 && termos.length > 0
+      ? daCategoria.filter((p) =>
+          termos.every((t) => bate(indice.get(p.slug)!, t) || bate(indiceRelacionado.get(p.slug)!, t)),
+        )
+      : []
+  const visiveis = diretas.length > 0 ? diretas : relacionadas
+  const seriesRelacionadas = [...new Set(relacionadas.map((p) => p.serie))]
 
   const abas = [
     { caminho: '/catalogo', rotulo: 'Todos', total: pecas.length, ativo: !categoria },
@@ -150,6 +183,17 @@ export default function Catalogo() {
             />
           </label>
         </div>
+
+        {relacionadas.length > 0 && (
+          <p className="mt-8 border-l-2 border-ember-500 pl-4 text-sm leading-relaxed text-bone-300">
+            Ainda não temos peça de "{busca.trim()}", mas estas são da mesma obra:{' '}
+            <span className="text-bone-100">{seriesRelacionadas.join(', ')}</span>. Se quiser o personagem mesmo,{' '}
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="text-ember-300 hover:underline">
+              manda no WhatsApp
+            </a>{' '}
+            que a gente procura o modelo.
+          </p>
+        )}
 
         {visiveis.length > 0 ? (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
