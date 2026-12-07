@@ -1036,40 +1036,6 @@ export const pecas: Peca[] = [
     inclui: incluiComum,
   },
   {
-    slug: 'luffy-snakeman',
-    nome: 'Luffy · Snakeman (busto)',
-    serie: 'One Piece',
-    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
-    escultor: 'Lucas Perez Studio',
-    fotos: fotos('luffy_snakeman', 4),
-    badges: ['Novidade', 'Sob encomenda'],
-    chamada:
-      'Olhar fechado, cabelo em pé e a fumaça do Haki envolvendo os ombros. O Gear 4 na forma Snakeman, em busto.',
-    paragrafos: [
-      'O busto mostra o peito marcado pelas linhas do Gear 4 e o colete preto aberto, com o chapéu pendurado nas costas.',
-      'A fumaça translúcida em azul e lilás sai dos ombros e emoldura o rosto, que é onde a peça prende o olhar.',
-    ],
-    ficha: fichaEstimada('20 cm'),
-    inclui: incluiComum,
-  },
-  {
-    slug: 'luffy-chibi',
-    nome: 'Luffy · Chibi com Kumamon',
-    serie: 'One Piece',
-    perfil: { genero: 'masculino', tom: ['cotidiano', 'fantasia'] },
-    escultor: 'Tanuki Figures',
-    fotos: fotos('luffy_chibi', 4),
-    badges: ['Novidade', 'Sob encomenda'],
-    chamada:
-      'O Luffy em versão chibi, de mão dada com o urso Kumamon. Uma peça para fazer sorrir quem olha para a estante.',
-    paragrafos: [
-      'Os dois posam lado a lado sobre uma base retangular preta: o Kumamon acenando e o Luffy abraçado a ele.',
-      'As proporções de cabeça grande e o acabamento liso deixam a peça leve, bem diferente das figuras de ação do bando.',
-    ],
-    ficha: fichaLivre({ dimensoes: '185 × 91 × 185' }),
-    inclui: incluiComum,
-  },
-  {
     slug: 'luffy-daruma',
     nome: 'Luffy · Daruma',
     serie: 'One Piece',
@@ -1139,23 +1105,6 @@ export const pecas: Peca[] = [
     inclui: incluiComum,
   },
   {
-    slug: 'nami-busto',
-    nome: 'Nami · Egghead (busto)',
-    serie: 'One Piece',
-    perfil: { genero: 'feminino', tom: ['cotidiano', 'fantasia'] },
-    escultor: 'Lucas Perez Studio',
-    fotos: fotos('nami_busto', 4),
-    badges: ['Novidade', 'Sob encomenda'],
-    chamada:
-      'Com o moletom rosa e os fones da ilha de Egghead, a Nami sorrindo em busto.',
-    paragrafos: [
-      'O rosto e o cabelo laranja longo são o centro da peça, que cai em mechas até a base.',
-      'A base redonda rosa combina com a roupa. É um busto compacto para quem quer a personagem sem ocupar muito espaço.',
-    ],
-    ficha: fichaEstimada('15 cm'),
-    inclui: incluiComum,
-  },
-  {
     slug: 'sanji-vinsmoke',
     nome: 'Sanji · Vinsmoke',
     serie: 'One Piece',
@@ -1222,26 +1171,9 @@ export const pecas: Peca[] = [
       'De cabeça para baixo, girando no ar no meio de um chute. O Sanji em pleno combate, cercado de rajadas.',
     paragrafos: [
       'A peça é vertical e toda em movimento: as pernas no alto, o corpo invertido e os efeitos brancos e azuis envolvendo a figura.',
-      'O terno listrado e o cabelo loiro caindo para baixo mostram a acrobacia. Tem também versão em busto e em miniatura.',
+      'O terno listrado e o cabelo loiro caindo para baixo mostram a acrobacia.',
     ],
     ficha: fichaEstimada('20 cm', '1/10'),
-    inclui: incluiComum,
-  },
-  {
-    slug: 'sanji-chibi',
-    nome: 'Sanji · Chibi',
-    serie: 'One Piece',
-    perfil: { genero: 'masculino', tom: ['cotidiano', 'fantasia'] },
-    escultor: 'Tanuki Figures',
-    fotos: fotos('sanji_chibi', 4),
-    badges: ['Novidade', 'Sob encomenda'],
-    chamada:
-      'O Sanji chibi de terno azul, servindo um prato de carne com um sorriso convencido.',
-    paragrafos: [
-      'A cabeça grande e o corpo pequeno dão o tom divertido, e o cabelo loiro cobre um olho como no anime.',
-      'A base é redonda e baixa, para a figura aparecer inteira. Faz par com o Luffy chibi do mesmo estúdio.',
-    ],
-    ficha: fichaLivre({ dimensoes: '86 × 77 × 150' }),
     inclui: incluiComum,
   },
   {
@@ -1332,27 +1264,6 @@ export const pecas: Peca[] = [
       'Os efeitos verdes acompanham o corte das lâminas. Vem com cabeças e braço extras para variar a pose.',
     ],
     ficha: fichaEstimada('32 cm', '1/6 (padrão do estúdio)'),
-    inclui: incluiComum,
-  },
-  {
-    slug: 'zoro-busto',
-    nome: 'Zoro · Procurado (busto)',
-    serie: 'One Piece',
-    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
-    escultor: 'myAnimate',
-    fotos: fotos('zoro_busto', 3),
-    badges: ['Novidade', 'Sob encomenda'],
-    chamada:
-      'Com o olho cicatrizado e o quimono verde, o Zoro em busto sobre o cartaz de recompensa.',
-    paragrafos: [
-      'A base traz o "Dead or Alive" com a placa do nome, as três espadas encostadas e a cabaça de saquê.',
-      'Vem com cabeças alternativas, de bandana ou sorrindo, e uma versão do corpo sem camisa.',
-    ],
-    ficha: fichaLivre({
-      altura: '150 mm',
-      montagem: '14 peças',
-      opcoes: 'Cabeças alternativas e corpo sem camisa',
-    }),
     inclui: incluiComum,
   },
 ]
