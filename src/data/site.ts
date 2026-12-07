@@ -1036,23 +1036,6 @@ export const pecas: Peca[] = [
     inclui: incluiComum,
   },
   {
-    slug: 'luffy-daruma',
-    nome: 'Luffy · Daruma',
-    serie: 'One Piece',
-    perfil: { genero: 'masculino', tom: ['cotidiano', 'fantasia'] },
-    escultor: 'Lucas Perez Studio',
-    fotos: fotos('luffy_daruma', 4),
-    badges: ['Novidade', 'Sob encomenda'],
-    chamada:
-      'O Luffy dentro de um daruma vermelho, o boneco japonês da sorte, com o chapéu de palha preso nas costas.',
-    paragrafos: [
-      'O rosto sorridente aparece na abertura do boneco, com a cicatriz embaixo do olho, e o ideograma dourado decora a frente.',
-      'Fica apoiado numa almofada azul. É uma peça pequena, boa para presente ou para a mesa de trabalho.',
-    ],
-    ficha: fichaEstimada('12 cm'),
-    inclui: incluiComum,
-  },
-  {
     slug: 'nami-elbaph',
     nome: 'Nami · Elbaph',
     serie: 'One Piece',
@@ -1174,23 +1157,6 @@ export const pecas: Peca[] = [
       'O terno listrado e o cabelo loiro caindo para baixo mostram a acrobacia.',
     ],
     ficha: fichaEstimada('20 cm', '1/10'),
-    inclui: incluiComum,
-  },
-  {
-    slug: 'sanji-daruma',
-    nome: 'Sanji · Daruma',
-    serie: 'One Piece',
-    perfil: { genero: 'masculino', tom: ['cotidiano', 'fantasia'] },
-    escultor: 'Lucas Perez Studio',
-    fotos: fotos('sanji_daruma', 4),
-    badges: ['Novidade', 'Sob encomenda'],
-    chamada:
-      'O Sanji dentro de um daruma preto, com o olho de coração e o cigarro na boca.',
-    paragrafos: [
-      'O boneco japonês da sorte ganha a franja loira do Sanji e um ideograma branco na frente.',
-      'Fica apoiado numa almofada vermelha. Faz par com o Luffy Daruma do mesmo estúdio.',
-    ],
-    ficha: fichaEstimada('12 cm'),
     inclui: incluiComum,
   },
   {
