@@ -102,6 +102,43 @@ function fichaMedida(escala: string, dimensoes: string) {
   ]
 }
 
+/**
+ * Ficha montada à mão a partir do que a página do modelo informa, para os
+ * estúdios que não seguem o readme do Bulkamancer: uns dão só a altura,
+ * outros as três medidas sem escala, outros a escala sem medida nenhuma.
+ * Cada linha só entra se o dado existir.
+ */
+function fichaLivre(dados: {
+  escala?: string
+  altura?: string
+  dimensoes?: string
+  montagem?: string
+  opcoes?: string
+}) {
+  return [
+    ...(dados.escala ? [{ rotulo: 'Escala', valor: dados.escala }] : []),
+    ...(dados.altura ? [{ rotulo: 'Altura', valor: dados.altura }] : []),
+    ...(dados.dimensoes ? [{ rotulo: 'Dimensões', valor: `${dados.dimensoes} mm (L × P × A)` }] : []),
+    ...(dados.montagem ? [{ rotulo: 'Montagem', valor: dados.montagem }] : []),
+    ...(dados.opcoes ? [{ rotulo: 'Opções', valor: dados.opcoes }] : []),
+    ...fichaComum,
+  ]
+}
+
+/**
+ * Ficha das peças cujo estúdio não publicou tamanho nenhum (ou só a escala).
+ * A altura é estimada pelas fotos -- proporção do personagem contra a base e
+ * a escala do selo na imagem -- e por isso aparece como aproximada. Quando a
+ * peça for impressa, troque pela medida real.
+ */
+function fichaEstimada(altura: string, escala?: string) {
+  return [
+    ...(escala ? [{ rotulo: 'Escala', valor: escala }] : []),
+    { rotulo: 'Altura', valor: `Cerca de ${altura}, confirmada no orçamento` },
+    ...fichaComum,
+  ]
+}
+
 export const pecas: Peca[] = [
   {
     slug: 'madara-uchiha',
@@ -885,6 +922,437 @@ export const pecas: Peca[] = [
       { rotulo: 'Opções', valor: 'Quatro rostos, com e sem máscara' },
       ...fichaComum,
     ],
+    inclui: incluiComum,
+  },
+
+  // Lote de dezembro/2026: Jinshi e o bando do Chapéu de Palha. Só entrou
+  // modelo com pelo menos três fotos pintadas. Os que vieram sem tamanho usam
+  // fichaEstimada, com a altura tirada das fotos.
+  {
+    slug: 'jinshi',
+    nome: 'Jinshi',
+    serie: 'Os Diários do Boticário',
+    perfil: { genero: 'masculino', tom: ['cotidiano', 'fantasia'] },
+    escultor: 'YoruNoAme',
+    estudio: 'Bulkamancer Sculpts',
+    fotos: fotos('jinshi', 3),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'As vestes brancas da corte abertas em leque, a mão no queixo e a lua cheia atrás. O eunuco mais bonito do palácio interior.',
+    paragrafos: [
+      'A escultura é quase toda tecido: as mangas largas e a saia se abrem em ondas que dão movimento a uma pose parada.',
+      'O azul dos bordados e a faixa verde na cintura quebram o branco, e o cabelo longo preso cai pelas costas até a base.',
+    ],
+    ficha: fichaOficial('1/8', '258 × 157 × 242', '22 peças'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'luffy-chapeu-de-palha',
+    nome: 'Luffy',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Tanuki Figures',
+    fotos: fotos('luffy_chapeu', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'De pé, a mão segurando o chapéu de palha e o sorriso aberto. O Luffy clássico, do jeito que ele aparece na capa do mangá.',
+    paragrafos: [
+      'A camisa vermelha aberta, a faixa amarela e o short jeans dobrado: a roupa que todo fã reconhece de longe.',
+      'A base é uma rocha com a poeira subindo, e a cicatriz em X no peito aparece em detalhe na foto de perto.',
+    ],
+    ficha: fichaLivre({ dimensoes: '225 × 187 × 313' }),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'luffy-quinto-imperador',
+    nome: 'Luffy · Quinto Imperador',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Samiho Studios',
+    fotos: fotos('luffy_yonko', 3),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Com o casaco de capitão nos ombros e o punho em brasa, o Luffy que virou Imperador do Mar depois de Wano.',
+    paragrafos: [
+      'A pose é contida, quase solene: a mão no chapéu cobrindo os olhos e o casaco escuro caindo até a base.',
+      'A base é o crânio de Onigashima. O braço esquerdo pode sair com ou sem o fogo, e o casaco é opcional.',
+    ],
+    ficha: fichaLivre({
+      dimensoes: '155 × 130 × 240',
+      montagem: '38 peças',
+      opcoes: 'Com ou sem o casaco; braço com ou sem fogo',
+    }),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'luffy-gear-5',
+    nome: 'Luffy · Gear 5',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Kaidan3D',
+    fotos: fotos('luffy_gear5', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Rindo no ar, cercado de punhos esticados por todos os lados. O despertar do Nika em toda a sua bagunça.',
+    paragrafos: [
+      'Os braços de borracha saem do corpo em todas as direções, e cada um termina num punho rosado. É uma peça para ver de vários ângulos.',
+      'Por baixo, as nuvens roxas sobem de uma base redonda com o Jolly Roger do bando na frente.',
+    ],
+    ficha: fichaEstimada('35 cm', '1/6'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'luffy-gear-5-punho-gigante',
+    nome: 'Luffy · Gear 5 Punho Gigante',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Kaidan3D',
+    fotos: fotos('luffy_gear5_punho', 3),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Um punho do tamanho do próprio corpo, raios descendo pelo braço e o Luffy rindo atrás dele. O golpe mais pesado do Gear 5.',
+    paragrafos: [
+      'A composição é toda diagonal: o punho gigante no alto, o corpo branco em fumaça no meio e um crânio de pedra na base.',
+      'Os raios azuis e vermelhos atravessam a peça e dão o brilho que contrasta com o branco do Nika.',
+    ],
+    ficha: fichaEstimada('35 cm', '1/6 (padrão do estúdio)'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'luffy-gear-second',
+    nome: 'Luffy · Gear Second',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Lucas Perez Studio',
+    fotos: fotos('luffy_gear_second', 3),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Agachado, os dentes cerrados e o vapor rosado saindo da pele. O Luffy acelerando o sangue antes de partir para cima.',
+    paragrafos: [
+      'A pose baixa concentra a força na postura: o corpo inclinado para a frente e o chapéu de palha caído nas costas.',
+      'O vapor é feito em peças translúcidas que sobem pelo corpo e dão a sensação de calor que o Gear Second tem no anime.',
+    ],
+    ficha: fichaEstimada('22 cm', '1/6'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'luffy-snakeman',
+    nome: 'Luffy · Snakeman (busto)',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Lucas Perez Studio',
+    fotos: fotos('luffy_snakeman', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Olhar fechado, cabelo em pé e a fumaça do Haki envolvendo os ombros. O Gear 4 na forma Snakeman, em busto.',
+    paragrafos: [
+      'O busto mostra o peito marcado pelas linhas do Gear 4 e o colete preto aberto, com o chapéu pendurado nas costas.',
+      'A fumaça translúcida em azul e lilás sai dos ombros e emoldura o rosto, que é onde a peça prende o olhar.',
+    ],
+    ficha: fichaEstimada('20 cm'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'luffy-chibi',
+    nome: 'Luffy · Chibi com Kumamon',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['cotidiano', 'fantasia'] },
+    escultor: 'Tanuki Figures',
+    fotos: fotos('luffy_chibi', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'O Luffy em versão chibi, de mão dada com o urso Kumamon. Uma peça para fazer sorrir quem olha para a estante.',
+    paragrafos: [
+      'Os dois posam lado a lado sobre uma base retangular preta: o Kumamon acenando e o Luffy abraçado a ele.',
+      'As proporções de cabeça grande e o acabamento liso deixam a peça leve, bem diferente das figuras de ação do bando.',
+    ],
+    ficha: fichaLivre({ dimensoes: '185 × 91 × 185' }),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'luffy-daruma',
+    nome: 'Luffy · Daruma',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['cotidiano', 'fantasia'] },
+    escultor: 'Lucas Perez Studio',
+    fotos: fotos('luffy_daruma', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'O Luffy dentro de um daruma vermelho, o boneco japonês da sorte, com o chapéu de palha preso nas costas.',
+    paragrafos: [
+      'O rosto sorridente aparece na abertura do boneco, com a cicatriz embaixo do olho, e o ideograma dourado decora a frente.',
+      'Fica apoiado numa almofada azul. É uma peça pequena, boa para presente ou para a mesa de trabalho.',
+    ],
+    ficha: fichaEstimada('12 cm'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'nami-elbaph',
+    nome: 'Nami · Elbaph',
+    serie: 'One Piece',
+    perfil: { genero: 'feminino', tom: ['fantasia', 'acao'] },
+    escultor: 'Alex Gray',
+    estudio: 'Bulkamancer Sculpts',
+    fotos: fotos('nami_elbaph', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Com a pele de animal nos ombros, escudo e espada vikings, a Nami pronta para a terra dos gigantes.',
+    paragrafos: [
+      'A figura posa com o braço erguido segurando o cabelo, e o casaco de pele marrom faz volume dos dois lados do corpo.',
+      'Na base, o escudo redondo, a espada fincada e a nuvem Zeus com os olhos brilhando, escondida na grama.',
+    ],
+    ficha: fichaOficial('1/8', '130 × 165 × 276', '24 peças'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'nami-wano',
+    nome: 'Nami · Wano',
+    serie: 'One Piece',
+    perfil: { genero: 'feminino', tom: ['fantasia', 'acao'] },
+    escultor: 'Lucas Perez Studio',
+    fotos: fotos('nami_wano', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'De quimono azul florido, piscando e equilibrada sobre a nuvem Zeus. A Nami do arco de Wano.',
+    paragrafos: [
+      'A perna erguida e o bastão Clima-Tact atravessado dão a diagonal da peça, e o cabelo laranja voa para trás.',
+      'O Zeus faz a base, roxo e sorridente, com os raios amarelos saindo dele.',
+    ],
+    ficha: fichaEstimada('32 cm', '1/6'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'nami-tesouro',
+    nome: 'Nami · Tesouro',
+    serie: 'One Piece',
+    perfil: { genero: 'feminino', tom: ['fantasia', 'cotidiano'] },
+    escultor: 'myAnimate',
+    fotos: fotos('nami_tesouro', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'De biquíni e calça jeans, o bastão no ombro e um baú de ouro aos pés. A navegadora em pose de capa.',
+    paragrafos: [
+      'A pose é alongada e de corpo inteiro, com o braço atrás da cabeça e o cabelo longo caindo pelas costas.',
+      'O baú aberto, as moedas espalhadas e o mapa no chão da base contam o que a Nami mais gosta no mundo.',
+    ],
+    ficha: fichaLivre({ escala: '1/8', altura: '243 mm' }),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'nami-busto',
+    nome: 'Nami · Egghead (busto)',
+    serie: 'One Piece',
+    perfil: { genero: 'feminino', tom: ['cotidiano', 'fantasia'] },
+    escultor: 'Lucas Perez Studio',
+    fotos: fotos('nami_busto', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Com o moletom rosa e os fones da ilha de Egghead, a Nami sorrindo em busto.',
+    paragrafos: [
+      'O rosto e o cabelo laranja longo são o centro da peça, que cai em mechas até a base.',
+      'A base redonda rosa combina com a roupa. É um busto compacto para quem quer a personagem sem ocupar muito espaço.',
+    ],
+    ficha: fichaEstimada('15 cm'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'sanji-vinsmoke',
+    nome: 'Sanji · Vinsmoke',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Samiho Studios',
+    fotos: fotos('sanji_vinsmoke', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Terno vinho, cigarro aceso e o pé apoiado num crânio de carneiro. O cozinheiro do bando em pose de elegância.',
+    paragrafos: [
+      'A figura está em pé, uma mão no bolso e a outra no cigarro, com a fumaça rosa subindo pelo rosto.',
+      'A base é de pedra com o crânio de chifres enrolados. O fogo na perna é opcional, para quem quer a peça mais calma ou em ação.',
+    ],
+    ficha: fichaLivre({
+      dimensoes: '157 × 123 × 250',
+      montagem: '29 peças',
+      opcoes: 'Fogo na perna opcional',
+    }),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'sanji-ifrit-jambe',
+    nome: 'Sanji · Ifrit Jambe',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'myAnimate',
+    fotos: fotos('sanji_ifrit', 3),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'A perna envolta em chamas azuis e o cigarro na boca. O Sanji no golpe que ele revelou em Wano.',
+    paragrafos: [
+      'O terno vinho e as luvas pretas dão a sobriedade, e o fogo azul na perna é a única cor fria da peça.',
+      'A base é uma rocha rachada, e a fumaça do cigarro sobe em espiral ao lado do rosto.',
+    ],
+    ficha: fichaLivre({ altura: '250 mm' }),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'sanji-casaco-de-couro',
+    nome: 'Sanji · Casaco de Couro',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Lucas Perez Studio',
+    fotos: fotos('sanji_couro', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Jaqueta de couro, cachecol vermelho ao vento e o cigarro entre os dedos. Um Sanji mais durão que o de terno.',
+    paragrafos: [
+      'O couro brilhante da jaqueta é o destaque da pintura, com reflexos que mudam conforme o ângulo.',
+      'O cachecol vermelho sobe atrás dos ombros e dá movimento à figura.',
+    ],
+    ficha: fichaEstimada('30 cm', '1/6'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'sanji-chute-aereo',
+    nome: 'Sanji · Chute Aéreo',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Nomnom Figures',
+    fotos: fotos('sanji_chute', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'De cabeça para baixo, girando no ar no meio de um chute. O Sanji em pleno combate, cercado de rajadas.',
+    paragrafos: [
+      'A peça é vertical e toda em movimento: as pernas no alto, o corpo invertido e os efeitos brancos e azuis envolvendo a figura.',
+      'O terno listrado e o cabelo loiro caindo para baixo mostram a acrobacia. Tem também versão em busto e em miniatura.',
+    ],
+    ficha: fichaEstimada('20 cm', '1/10'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'sanji-chibi',
+    nome: 'Sanji · Chibi',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['cotidiano', 'fantasia'] },
+    escultor: 'Tanuki Figures',
+    fotos: fotos('sanji_chibi', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'O Sanji chibi de terno azul, servindo um prato de carne com um sorriso convencido.',
+    paragrafos: [
+      'A cabeça grande e o corpo pequeno dão o tom divertido, e o cabelo loiro cobre um olho como no anime.',
+      'A base é redonda e baixa, para a figura aparecer inteira. Faz par com o Luffy chibi do mesmo estúdio.',
+    ],
+    ficha: fichaLivre({ dimensoes: '86 × 77 × 150' }),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'sanji-daruma',
+    nome: 'Sanji · Daruma',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['cotidiano', 'fantasia'] },
+    escultor: 'Lucas Perez Studio',
+    fotos: fotos('sanji_daruma', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'O Sanji dentro de um daruma preto, com o olho de coração e o cigarro na boca.',
+    paragrafos: [
+      'O boneco japonês da sorte ganha a franja loira do Sanji e um ideograma branco na frente.',
+      'Fica apoiado numa almofada vermelha. Faz par com o Luffy Daruma do mesmo estúdio.',
+    ],
+    ficha: fichaEstimada('12 cm'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'zoro-ashura',
+    nome: 'Zoro · Ashura',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Samiho Studios',
+    fotos: fotos('zoro_ashura', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Três cabeças, seis braços e nove espadas. O Zoro na técnica Ashura, a maior peça do lote.',
+    paragrafos: [
+      'As lâminas se abrem em leque ao redor do corpo, e atrás dele o leme de navio dourado fecha a composição.',
+      'A peça vem em quatro versões: simples, com sete espadas, com sete espadas transparentes ou com nove.',
+    ],
+    ficha: fichaLivre({
+      escala: '1/6',
+      dimensoes: '364 × 230 × 386',
+      montagem: '46 peças',
+      opcoes: 'Quatro versões: simples, 7 espadas, 7 espadas transparentes ou 9 espadas',
+    }),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'zoro-enma',
+    nome: 'Zoro · Enma',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Tanuki Figures',
+    fotos: fotos('zoro_enma', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Sem camisa, a espada no ombro e o fogo roxo da Enma subindo da base. O Zoro de Wano em pé, encarando quem olha.',
+    paragrafos: [
+      'O haramaki verde e o manto aberto pendem da cintura, e as três espadas estão presas ao corpo.',
+      'As chamas roxas translúcidas envolvem os pés e sobem pela lâmina, que é a assinatura da Enma.',
+    ],
+    ficha: fichaLivre({ dimensoes: '345 × 212 × 355' }),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'zoro-rei-do-inferno',
+    nome: 'Zoro · Rei do Inferno',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Lucas Perez Studio',
+    fotos: fotos('zoro_rei_inferno', 5),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Uma espada na boca, duas nas mãos e chamas verdes por toda parte. O Zoro no golpe que derrubou o Kaido.',
+    paragrafos: [
+      'A pose é baixa e avançando, com o corpo girado e as lâminas cruzadas, sobre uma rocha escura.',
+      'O fogo verde translúcido toma boa parte da peça e envolve o corpo e as lâminas.',
+    ],
+    ficha: fichaEstimada('30 cm', '1/6'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'zoro-santoryu',
+    nome: 'Zoro · Santoryu',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'Kaidan3D',
+    fotos: fotos('zoro_santoryu', 4),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'De bandana preta e espada entre os dentes, avançando com as outras duas abertas. O estilo de três espadas no ataque.',
+    paragrafos: [
+      'O casaco preto e a faixa vermelha voam para trás, e o corpo musculoso aparece pela abertura do quimono.',
+      'Os efeitos verdes acompanham o corte das lâminas. Vem com cabeças e braço extras para variar a pose.',
+    ],
+    ficha: fichaEstimada('32 cm', '1/6 (padrão do estúdio)'),
+    inclui: incluiComum,
+  },
+  {
+    slug: 'zoro-busto',
+    nome: 'Zoro · Procurado (busto)',
+    serie: 'One Piece',
+    perfil: { genero: 'masculino', tom: ['acao', 'fantasia'] },
+    escultor: 'myAnimate',
+    fotos: fotos('zoro_busto', 3),
+    badges: ['Novidade', 'Sob encomenda'],
+    chamada:
+      'Com o olho cicatrizado e o quimono verde, o Zoro em busto sobre o cartaz de recompensa.',
+    paragrafos: [
+      'A base traz o "Dead or Alive" com a placa do nome, as três espadas encostadas e a cabaça de saquê.',
+      'Vem com cabeças alternativas, de bandana ou sorrindo, e uma versão do corpo sem camisa.',
+    ],
+    ficha: fichaLivre({
+      altura: '150 mm',
+      montagem: '14 peças',
+      opcoes: 'Cabeças alternativas e corpo sem camisa',
+    }),
     inclui: incluiComum,
   },
 ]
