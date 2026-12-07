@@ -6,7 +6,7 @@ import BeforeAfter from '../components/BeforeAfter'
 import Differentials from '../components/Differentials'
 import Faq from '../components/Faq'
 import Hero from '../components/Hero'
-import Library from '../components/Library'
+import Categorias from '../components/Categorias'
 import { definirMeta } from '../lib/meta'
 
 export default function Home() {
@@ -28,7 +28,7 @@ export default function Home() {
     <main>
       <Hero />
       <Differentials />
-      <Library />
+      <Categorias />
       <BeforeAfter />
       <Lab />
       <About />

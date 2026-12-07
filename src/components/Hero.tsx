@@ -231,12 +231,12 @@ export default function Hero() {
             >
               Quero esta peça →
             </Link>
-            <a
-              href="#catalogo"
+            <Link
+              to="/catalogo"
               className="eyebrow border border-ink-600 px-8 py-4 text-bone-300 transition-colors hover:border-ember-500 hover:text-bone-100"
             >
               Ver o catálogo
-            </a>
+            </Link>
           </div>
         </div>
 

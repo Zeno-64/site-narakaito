@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { whatsappUrl } from '../data/site'
+import { midias, whatsappUrl } from '../data/site'
 
 // com o "/" na frente, funcionam tanto na home quanto dentro de /peca/:slug
 const nav = [
   { label: 'Início', href: '/' },
-  { label: 'Catálogo', href: '/#catalogo' },
+  { label: 'Catálogo', href: '/catalogo' },
   { label: 'O Lab', href: '/#lab' },
   { label: 'Sobre', href: '/#sobre' },
   { label: 'FAQ', href: '/#faq' },
@@ -28,6 +28,9 @@ export default function Header() {
     // inteiro por baixo durante a troca de rota.
     window.scrollTo({ top: 0, behavior: pathname === '/' ? 'smooth' : 'instant' })
   }
+
+  // tira o foco do link clicado, senão o focus-within deixa o menu aberto
+  const fecharMenu = () => (document.activeElement as HTMLElement | null)?.blur()
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24)
@@ -69,16 +72,50 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              to={item.href}
-              onClick={() => aoClicar(item.href)}
-              className="eyebrow text-bone-300 transition-colors hover:text-ember-200"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {nav.map((item) =>
+            item.href === '/catalogo' ? (
+              // Catálogo abre as categorias ao passar o mouse (ou focar pelo
+              // teclado); clicar no próprio item leva ao catálogo inteiro.
+              <div key={item.href} className="group relative">
+                <Link
+                  to={item.href}
+                  onClick={() => aoClicar(item.href)}
+                  className="eyebrow flex items-center gap-1.5 py-7 text-bone-300 transition-colors hover:text-ember-200"
+                >
+                  {item.label}
+                  <span aria-hidden className="text-[0.6rem] transition-transform group-hover:rotate-180">▾</span>
+                </Link>
+                <div className="invisible absolute left-1/2 top-full w-64 -translate-x-1/2 border border-ink-700 bg-ink-950/98 py-2 opacity-0 shadow-xl transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <Link
+                    to="/catalogo"
+                    onClick={fecharMenu}
+                    className="block px-5 py-3 text-sm text-bone-100 transition-colors hover:bg-ink-800 hover:text-ember-200"
+                  >
+                    Todas as peças
+                  </Link>
+                  {midias.map((m) => (
+                    <Link
+                      key={m.id}
+                      to={`/catalogo/${m.caminho}`}
+                      onClick={fecharMenu}
+                      className="block px-5 py-3 text-sm text-bone-300 transition-colors hover:bg-ink-800 hover:text-ember-200"
+                    >
+                      {m.rotulo}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={item.href}
+                to={item.href}
+                onClick={() => aoClicar(item.href)}
+                className="eyebrow text-bone-300 transition-colors hover:text-ember-200"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-4">
@@ -106,14 +143,29 @@ export default function Header() {
         <nav className="border-t border-ink-700 bg-ink-950/98 lg:hidden">
           <div className="mx-auto flex max-w-7xl flex-col px-5">
             {nav.map((item) => (
-              <Link
-                key={item.href}
-                to={item.href}
-                onClick={() => aoClicar(item.href)}
-                className="eyebrow border-b border-ink-800 py-4 text-bone-300"
-              >
-                {item.label}
-              </Link>
+              <div key={item.href} className="border-b border-ink-800">
+                <Link
+                  to={item.href}
+                  onClick={() => aoClicar(item.href)}
+                  className="eyebrow block py-4 text-bone-300"
+                >
+                  {item.label}
+                </Link>
+                {item.href === '/catalogo' && (
+                  <div className="-mt-1 flex flex-col pb-3 pl-4">
+                    {midias.map((m) => (
+                      <Link
+                        key={m.id}
+                        to={`/catalogo/${m.caminho}`}
+                        onClick={() => setOpen(false)}
+                        className="py-2 text-sm text-bone-500"
+                      >
+                        {m.rotulo}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
             <a
               href={whatsappUrl}

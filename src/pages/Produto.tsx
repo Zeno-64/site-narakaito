@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { acharPeca, relacionadas, whatsappPeca } from '../data/site'
+import { acharPeca, categoriaDa, relacionadas, whatsappPeca } from '../data/site'
 import GaleriaPeca from '../components/GaleriaPeca'
 import Reveal from '../components/Reveal'
 import { definirMeta } from '../lib/meta'
@@ -37,7 +37,7 @@ export default function Produto() {
           O link pode estar velho, ou a peça saiu do catálogo.
         </p>
         <Link
-          to="/"
+          to="/catalogo"
           className="eyebrow mt-8 border border-ember-500/60 px-8 py-4 text-bone-100 transition-colors hover:bg-ember-700/30"
         >
           Voltar ao catálogo
@@ -60,10 +60,19 @@ export default function Produto() {
           <span aria-hidden className="text-bone-600">
             /
           </span>
-          <Link to="/#catalogo" className="eyebrow text-bone-600 transition-colors hover:text-ember-200">
+          <Link to="/catalogo" className="eyebrow text-bone-600 transition-colors hover:text-ember-200">
             Catálogo
           </Link>
           <span aria-hidden className="text-bone-600">
+            /
+          </span>
+          <Link
+            to={`/catalogo/${categoriaDa(peca).caminho}`}
+            className="eyebrow hidden text-bone-600 transition-colors hover:text-ember-200 sm:inline"
+          >
+            {categoriaDa(peca).rotulo}
+          </Link>
+          <span aria-hidden className="hidden text-bone-600 sm:inline">
             /
           </span>
           <span className="eyebrow text-bone-300">{peca.nome}</span>

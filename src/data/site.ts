@@ -37,13 +37,58 @@ export type Perfil = {
  */
 export type Midia = 'anime' | 'game' | 'filme' | 'original'
 
-/** Rótulo de cada botão, na ordem em que aparecem no catálogo. */
-export const midias: { id: Midia; rotulo: string }[] = [
-  { id: 'anime', rotulo: 'Anime e mangá' },
-  { id: 'game', rotulo: 'Games' },
-  { id: 'filme', rotulo: 'Filmes e quadrinhos' },
-  { id: 'original', rotulo: 'Originais' },
+export type Categoria = {
+  id: Midia
+  rotulo: string
+  /** Pedaço da URL: /catalogo/<caminho>. Mudar quebra link já compartilhado. */
+  caminho: string
+  blurb: string
+  /** Peça cuja primeira foto ilustra a categoria na home. */
+  capa: string
+}
+
+/**
+ * As categorias do catálogo, na ordem do menu. Cada uma tem página própria em
+ * /catalogo/<caminho>, que é o catálogo com o filtro já ligado.
+ */
+export const midias: Categoria[] = [
+  {
+    id: 'anime',
+    rotulo: 'Anime e mangá',
+    caminho: 'anime',
+    blurb: 'One Piece, Berserk, Frieren, Jujutsu Kaisen e mais.',
+    capa: 'luffy-gear-5',
+  },
+  {
+    id: 'game',
+    rotulo: 'Games',
+    caminho: 'games',
+    blurb: 'Zelda, Final Fantasy, Bloodborne, Resident Evil e mais.',
+    capa: 'link-adulto',
+  },
+  {
+    id: 'filme',
+    rotulo: 'Filmes e quadrinhos',
+    caminho: 'filmes-e-quadrinhos',
+    blurb: 'Marvel, DC, Alien, Predador e mais.',
+    capa: 'gwen-stacy',
+  },
+  {
+    id: 'original',
+    rotulo: 'Originais',
+    caminho: 'originais',
+    blurb: 'Criações dos estúdios e figuras do folclore.',
+    capa: 'jorogumo',
+  },
 ]
+
+export function acharCategoria(caminho: string | undefined) {
+  return midias.find((m) => m.caminho === caminho)
+}
+
+export function categoriaDa(peca: Peca) {
+  return midias.find((m) => m.id === peca.midia)!
+}
 
 export type Peca = {
   slug: string

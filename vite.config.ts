@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
-import { pecas } from './src/data/site.ts'
+import { midias, pecas } from './src/data/site.ts'
 
 // Domínio de produção. Crawler de link não resolve caminho relativo de forma
 // confiável -- og:image e og:url precisam ser absolutos, então este endereço
@@ -99,6 +99,32 @@ function metaPorPeca(): Plugin {
         const arquivo = resolve(destino, 'peca', peca.slug, 'index.html')
         mkdirSync(dirname(arquivo), { recursive: true })
         writeFileSync(arquivo, html)
+      }
+
+      // Catálogo e uma página por categoria, para o link compartilhado de
+      // /catalogo/anime mostrar o título certo em vez do da home.
+      const catalogos = [
+        {
+          caminho: 'catalogo',
+          titulo: 'Catálogo · Narakaito Lab · Colecionáveis em Resina Pintados à Mão',
+          descricao:
+            'Todos os personagens que dá para encomendar no Narakaito Lab: anime, games, filmes e quadrinhos, impressos em resina e pintados à mão.',
+          alt: 'Catálogo do Narakaito Lab',
+        },
+        ...midias.map((m) => ({
+          caminho: `catalogo/${m.caminho}`,
+          titulo: `${m.rotulo} · Catálogo · Narakaito Lab`,
+          descricao: `Peças de ${m.rotulo.toLowerCase()} para encomendar: ${m.blurb} Impressas em resina e pintadas à mão em São Paulo.`,
+          alt: `${m.rotulo} no catálogo do Narakaito Lab`,
+        })),
+      ]
+      for (const c of catalogos) {
+        const arquivo = resolve(destino, c.caminho, 'index.html')
+        mkdirSync(dirname(arquivo), { recursive: true })
+        writeFileSync(
+          arquivo,
+          aplicarMeta(modelo, { ...c, imagem: `${SITE}/images/logo.jpeg`, url: `${SITE}/${c.caminho}` }),
+        )
       }
 
       // a home também ganha url canônica e imagem absoluta

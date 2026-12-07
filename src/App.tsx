@@ -5,6 +5,7 @@ import TopBar from './components/TopBar'
 import Contatos from './components/Contatos'
 import Home from './pages/Home'
 import Produto from './pages/Produto'
+import Catalogo from './pages/Catalogo'
 
 export default function App() {
   return (
@@ -13,6 +14,8 @@ export default function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/catalogo" element={<Catalogo />} />
+        <Route path="/catalogo/:categoria" element={<Catalogo />} />
         <Route path="/peca/:slug" element={<Produto />} />
         <Route path="*" element={<Produto />} />
       </Routes>
