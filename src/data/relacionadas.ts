@@ -26,6 +26,23 @@ export const palavrasRelacionadas: Record<string, string[]> = {
     'jjk', 'gojo', 'yuji', 'itadori', 'megumi', 'fushiguro', 'nobara', 'kugisaki', 'geto', 'toji',
     'maki', 'panda', 'yuta', 'mahito', 'jogo', 'nanami', 'todo',
   ],
+  'Bleach': [
+    'ichigo', 'kurosaki', 'rukia', 'orihime', 'chad', 'uryu', 'ishida', 'renji', 'byakuya', 'kenpachi',
+    'aizen', 'ulquiorra', 'grimmjow', 'urahara', 'yoruichi', 'toshiro', 'hitsugaya', 'zangetsu', 'hollow',
+    'shinigami', 'bankai', 'espada', 'arrancar', 'vasto lorde', 'mugetsu',
+  ],
+  'Boruto: Naruto Next Generations': ['boruto', 'naruto', 'kurama', 'baryon', 'sasuke', 'kawaki', 'himawari', 'hokage', 'ninja'],
+  'Demon Slayer': [
+    'kimetsu no yaiba', 'tanjiro', 'nezuko', 'zenitsu', 'inosuke', 'rengoku', 'giyu', 'shinobu', 'muzan',
+    'akaza', 'tengen', 'mitsuri', 'muichiro', 'hashira', 'oni', 'demonio', 'cacador de demonios',
+  ],
+  'Inuyasha': ['kagome', 'sesshomaru', 'miroku', 'sango', 'shippo', 'kikyo', 'naraku', 'tessaiga', 'yokai', 'youkai'],
+  'Os Cavaleiros do Zodíaco': [
+    'saint seiya', 'cdz', 'seiya', 'pegaso', 'pegasus', 'shiryu', 'hyoga', 'shun', 'ikki', 'saori', 'atena',
+    'athena', 'cavaleiro de ouro', 'armadura', 'cloth', 'santuario',
+  ],
+  'Yu Yu Hakusho': ['yusuke', 'urameshi', 'kuwabara', 'kurama', 'hiei', 'genkai', 'botan', 'koenma', 'toguro', 'leigan', 'reigun'],
+  'Persona 3 Reload': ['persona', 'p3', 'p3r', 'makoto', 'yuki', 'protagonista', 'sees', 'yukari', 'mitsuru', 'aigis', 'akihiko', 'junpei', 'atlus', 'evoker'],
   'Fullmetal Alchemist': [
     'fma', 'brotherhood', 'edward', 'elric', 'alphonse', 'riza', 'hawkeye', 'scar', 'hughes',
     'envy', 'greed', 'gluttony', 'pride', 'wrath', 'sloth', 'homunculo', 'armstrong', 'alquimista',
