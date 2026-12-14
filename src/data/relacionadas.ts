@@ -42,7 +42,7 @@ export const palavrasRelacionadas: Record<string, string[]> = {
     'athena', 'cavaleiro de ouro', 'armadura', 'cloth', 'santuario',
   ],
   'Yu Yu Hakusho': ['yusuke', 'urameshi', 'kuwabara', 'kurama', 'hiei', 'genkai', 'botan', 'koenma', 'toguro', 'leigan', 'reigun'],
-  'Persona 3 Reload': ['persona', 'p3', 'p3r', 'makoto', 'yuki', 'protagonista', 'sees', 'yukari', 'mitsuru', 'aigis', 'akihiko', 'junpei', 'atlus', 'evoker'],
+  'Persona 3 Reload': ['persona', 'p3', 'p3r', 'makoto', 'yuki', 'protagonista', 'sees', 'yukari', 'mitsuru', 'aigis', 'akihiko', 'junpei', 'atlus', 'evoker', 'aegis', 'androide'],
   'Fullmetal Alchemist': [
     'fma', 'brotherhood', 'edward', 'elric', 'alphonse', 'riza', 'hawkeye', 'scar', 'hughes',
     'envy', 'greed', 'gluttony', 'pride', 'wrath', 'sloth', 'homunculo', 'armstrong', 'alquimista',
